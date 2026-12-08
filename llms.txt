@@ -1,6 +1,6 @@
 # Open Defender
 
-> Open Defender is an open-source endpoint detection and response (EDR) agent for Linux servers. It provides SSH, web application, and database protection, eBPF monitoring, and resource alerts.
+> Open Defender is a free, standalone endpoint detection and response (EDR) agent for Linux servers, licensed under GPL-3.0-only. It provides SSH, web application, and database protection, eBPF monitoring, and resource alerts. Event export to Light Defender Dashboard is optional.
 
 ## Documentation
 

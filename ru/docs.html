@@ -20,8 +20,8 @@
       <nav class="site-nav" aria-label="Навигация по проекту">
         <a href="index.html">Обзор</a>
         <a href="docs.html" aria-current="page"><svg class="icon icon-outline" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 4.2C6.3 2.9 4.5 2.6 1.5 3v9.5c3-.4 4.8-.1 6.5 1.2 1.7-1.3 3.5-1.6 6.5-1.2V3c-3-.4-4.8-.1-6.5 1.2V14"/></svg>Документация</a>
-        <a href="https://github.com/fridalif/open-defender/releases"><svg class="icon icon-outline" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v8m-3-3 3 3 3-3M2 10v3.5h12V10"/></svg>Релизы</a>
-        <a href="https://github.com/fridalif/open-defender"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.64 7.64 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a href="https://github.com/open-defender/open-defender/releases"><svg class="icon icon-outline" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v8m-3-3 3 3 3-3M2 10v3.5h12V10"/></svg>Релизы</a>
+        <a href="https://github.com/open-defender/open-defender"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.64 7.64 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
       </nav>
       <nav class="language-nav" aria-label="Язык">
         <svg class="icon icon-outline" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13"/></svg>
@@ -50,22 +50,23 @@
             <li><a href="#protocol">Протокол экспорта</a></li>
             <li><a href="#cli">Команды CLI</a></li>
             <li><a href="#update">Обновление</a></li>
+            <li><a href="#build">Сборка из исходников</a></li>
           </ul>
         </nav>
         <article class="docs-content">
           <h2 id="quickstart">Быстрый старт</h2>
-          <p>Для установки потребуется Linux с systemd. Скачайте бинарник из <a href="https://github.com/fridalif/open-defender/releases">релизов GitHub</a>. Команды ниже определяют архитектуру и помещают подходящий бинарник в <code>/usr/bin/open-defender</code>.</p>
+          <p>Для установки потребуется Linux с systemd. Скачайте бинарник из <a href="https://github.com/open-defender/open-defender/releases">релизов GitHub</a>. Команды ниже определяют архитектуру и помещают подходящий бинарник в <code>/usr/bin/open-defender</code>.</p>
           <pre tabindex="0"><code>(
   ARCH=$(uname -m)
   case "$ARCH" in
     x86_64)        ARCH=amd64 ;;
     i386|i686)     ARCH=386 ;;
     aarch64|arm64) ARCH=arm64 ;;
-    armv7l)        ARCH=arm32 ;;
+    armv7l|armv6l) ARCH=arm32 ;;
     *) echo "Неизвестная архитектура: $ARCH"; exit 1 ;;
   esac
   sudo curl -fL -o /usr/bin/open-defender \
-    "https://github.com/fridalif/open-defender/releases/latest/download/open-defender_$ARCH" &amp;&amp;
+    "https://github.com/open-defender/open-defender/releases/latest/download/open-defender_$ARCH" &amp;&amp;
     sudo chmod +x /usr/bin/open-defender
 )</code></pre>
           <p>Установите и запустите службу, проверьте конфигурацию и выведите список включённых мониторов.</p>
@@ -101,7 +102,7 @@ journalctl -u open-defender -f</code></pre>
 
           <pre tabindex="0"><code>sudo nano /etc/open-defender/config.yaml</code></pre>
 
-          <p>После правок всегда запускайте <code>open-defender -t</code> &mdash; конфиг только читается и&nbsp;никогда не&nbsp;перезаписывается, так что проверка безопасна на&nbsp;живой установке.</p>
+          <p>После правок запустите <code>open-defender -t</code>. Команда читает конфигурацию без изменения файла, выводит все найденные ошибки сразу и возвращает ненулевой код при любой ошибке. Проверка пропускает выключенные мониторы.</p>
 
           <h2 id="monitors">Мониторы</h2>
           <p>Команда <code>open-defender -s</code> выводит включённые мониторы с&nbsp;их&nbsp;режимом, движком, источником и&nbsp;порогами. Выключенные (<code>disabled</code>) перечисляются внизу и&nbsp;не&nbsp;запускаются.</p>
@@ -284,7 +285,7 @@ journalctl -u open-defender -b</code></pre>
 
           <p>Конфиг, приехавший от&nbsp;дашборда и&nbsp;отличающийся от&nbsp;текущего, записывается на&nbsp;диск и&nbsp;перезапускает мониторы: новая сессия, новая пара ключей. Локальная секция <code>exporter</code> при этом не&nbsp;затирается, а&nbsp;адреса самой машины остаются в&nbsp;белом списке, чтобы агент не&nbsp;забанил свой&nbsp;же сервер.</p>
 
-          <p>Полное описание протокола, всех полей и&nbsp;поведения при сбоях &mdash; в&nbsp;<a href="https://github.com/fridalif/open-defender/blob/main/CLIENT.ru.md">CLIENT.ru.md на&nbsp;GitHub</a>.</p>
+          <p>Полное описание протокола, всех полей и&nbsp;поведения при сбоях &mdash; в&nbsp;<a href="https://github.com/open-defender/open-defender/blob/main/CLIENT.ru.md">CLIENT.ru.md на&nbsp;GitHub</a>.</p>
 
           <h2 id="cli">CLI-команды</h2>
           <p>Полный набор флагов. Команды <code>-t</code>, <code>-s</code> и&nbsp;<code>-h</code> не&nbsp;требуют root, остальным нужны права суперпользователя.</p>
@@ -300,11 +301,17 @@ Options:
   -h, --help       показать это сообщение</code></pre>
 
           <h2 id="update">Обновление</h2>
-          <p>Флаг <code>-u</code> обновляет установленный бинарник до&nbsp;последнего релиза с&nbsp;GitHub. Версия берётся из&nbsp;<code>version.txt</code> репозитория, архитектура &mdash; из&nbsp;текущего бинарника.</p>
+          <p>Флаг <code>-u</code> загружает релиз с GitHub. Команда предлагает версию из <a href="https://github.com/open-defender/open-defender/blob/main/version.txt"><code>version.txt</code></a> и архитектуру запущенного бинарника. Нажмите Enter, чтобы принять предложенное значение, или введите своё. Если автоопределение не сработает, команда запросит недостающее значение.</p>
 
           <pre tabindex="0"><code>sudo open-defender -u</code></pre>
 
-          <p>Команда предложит версию и&nbsp;архитектуру. После загрузки бинарника она перезапустит службу. Если новый бинарник не запустится, будет восстановлен предыдущий.</p>
+          <p>Обновление скачивает бинарник до остановки службы, затем заменяет исполняемый файл и запускает службу. Если запуск завершится ошибкой, обновление восстановит предыдущий бинарник.</p>
+
+          <h2 id="build">Сборка из исходников</h2>
+          <p>Установите Go 1.25 или новее и <code>gcc</code>. Драйвер SQLite использует cgo. Выполните команды в локальной копии <a href="https://github.com/open-defender/open-defender">репозитория проекта</a>.</p>
+          <pre tabindex="0"><code>make build
+make check</code></pre>
+          <p>Сборка создаст <code>build/open-defender</code>. Проверка запустит <code>go vet</code> и тесты.</p>
         </article>
       </div>
     </div>
