@@ -120,9 +120,10 @@ open-defender -s</code></pre>
     <section class="section" aria-labelledby="usage-title">
       <div class="wrap">
         <h2 id="usage-title">资源用量</h2>
-        <p class="intro">在 IP-1000 基准测试中，Open Defender 启用了全部监控模块和 generic XDP，负载包含 1,000 个网络来源。<code>logger</code> 模式平均占用单核 CPU 的 1.30% 和 50.59 MiB 内存，<code>blocker</code> 模式平均占用 5.67% 和 50.79 MiB。两种模式均在配有 1 个 vCPU 的 Ubuntu 24.04 虚拟机上各测量一次，每次 15 分钟。</p>
+        <p class="intro">在 2026 年 12 月 22 日的 IP-1000 基准测试中，Open Defender 1.7.3 启用了全部监控模块和 generic XDP，负载包含 1,000 个网络来源。<code>logger</code> 模式平均占用单核 CPU 的 1.44% 和 24.23 MiB 内存，<code>blocker</code> 模式平均占用 6.87% 和 24.86 MiB。两种模式均在配有 1 个 vCPU 的 Ubuntu 24.04 虚拟机上各测量一次，每次 15 分钟。</p>
         <p>负载生成器按计划每秒产生 1,000 条合成日志、10 次 TCP 连接尝试和 10 次命令启动。每类事件中有 10% 被标记为模拟攻击或策略违规，包括 Web 侦察，针对 SSH、Web 应用和数据库的暴力破解，网络侦察，以及尝试启动测试策略禁止的命令。</p>
-        <p><a href="https://github.com/open-defender/open-defender-benchmarks/blob/main/docs/results/ip-1000/README.md">IP-1000 报告及 CSV 数据</a></p>
+        <p>与 12 月 19 日的测试相比，blocker 模式的内存占用下降了 51%。网络阻断延迟的中位数维持在约 25 毫秒，p95 从约 37 毫秒升至 98 毫秒。两次测试的宿主机和并行工作进程配置不同。</p>
+        <p><a href="https://github.com/open-defender/open-defender-benchmarks/blob/main/docs/results/ip-1000/README.zh-CN.md">IP-1000 报告及 CSV 数据</a></p>
       </div>
     </section>
 

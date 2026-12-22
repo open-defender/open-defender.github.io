@@ -120,8 +120,9 @@ open-defender -s</code></pre>
     <section class="section" aria-labelledby="usage-title">
       <div class="wrap">
         <h2 id="usage-title">Resource usage</h2>
-        <p class="intro">In the IP-1000 benchmark with 1,000 network sources, all monitors enabled and generic XDP, the service averaged 1.30% of one CPU core and 50.59 MiB in <code>logger</code> mode, and 5.67% and 50.79 MiB in <code>blocker</code> mode. Each mode ran once for 15 minutes on an Ubuntu 24.04 VM with one vCPU.</p>
+        <p class="intro">In the 22 December 2026 IP-1000 benchmark with 1,000 network sources, all monitors enabled and generic XDP, Open Defender 1.7.3 averaged 1.44% of one CPU core and 24.23 MiB in <code>logger</code> mode, and 6.87% and 24.86 MiB in <code>blocker</code> mode. Each mode ran once for 15 minutes on an Ubuntu 24.04 VM with one vCPU.</p>
         <p>The generator scheduled 1,000 synthetic log lines, 10 TCP connection attempts, and 10 command launches per second. It marked 10% of each stream to simulate attacks or policy violations. The workload included web reconnaissance, brute-force attempts against SSH, web applications and databases, network reconnaissance, and attempts to run commands prohibited by the test policy.</p>
+        <p>Compared with the 19 December run, blocker memory fell by 51%. Median network blocking latency held near 25 ms and p95 rose from about 37 to 98 ms. The two runs used different host and worker configurations.</p>
         <p><a href="https://github.com/open-defender/open-defender-benchmarks/blob/main/docs/results/ip-1000/README.md">IP-1000 report and CSV</a></p>
       </div>
     </section>
